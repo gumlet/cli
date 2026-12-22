@@ -180,7 +180,7 @@ func newBillingCommand(newClient client.Factory) *cobra.Command {
 				},
 			},
 			func(ctx context.Context, api *client.Client, opt option.RequestOption) error {
-				_, err := api.Billing.ListInvoices(ctx, opt)
+				_, err := api.Billing.ListInvoices(ctx, sdk.BillingListInvoicesParams{}, opt)
 				return err
 			}),
 		newAccountReadCommand(newClient, "upcoming", "Get the upcoming invoice and current usage",
